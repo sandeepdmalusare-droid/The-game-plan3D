@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>THE GAME PLAN</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#123b20;color:white;font-family:Arial}
+#top{position:absolute;top:8px;left:0;right:0;text-align:center;font-weight:bold;font-size:20px;text-shadow:0 2px 4px #000}
+canvas{display:block;width:100%;height:100%}
+#hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px}
+</style></head><body>
+<div id="top">THE GAME PLAN · TRAINING</div><canvas id="c"></canvas>
+<div id="hint">Tap the pitch to move your blue player · Pass · Shoot</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H,px=.35,py=.55,bx=.5,by=.5,score=0;
+function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio}onresize=size;size();
+function draw(){
+ x.clearRect(0,0,W,H);x.fillStyle='#18733b';x.fillRect(0,0,W,H);
+ let m=35*devicePixelRatio;x.strokeStyle='white';x.lineWidth=3*devicePixelRatio;x.strokeRect(m,m,W-2*m,H-2*m);
+ x.beginPath();x.moveTo(W/2,m);x.lineTo(W/2,H-m);x.stroke();x.beginPath();x.arc(W/2,H/2,Math.min(W,H)*.13,0,7);x.stroke();
+ x.strokeRect(m,H*.32,75*devicePixelRatio,H*.36);x.strokeRect(W-m-75*devicePixelRatio,H*.32,75*devicePixelRatio,H*.36);
+ function player(a,b,col){x.fillStyle=col;x.beginPath();x.arc(a*W,b*H,14*devicePixelRatio,0,7);x.fill();x.strokeStyle='white';x.stroke()}
+ player(px,py,'#1677ff');player(.72,.43,'#e53935');player(.78,.65,'#e53935');
+ x.fillStyle='white';x.beginPath();x.arc(bx*W,by*H,7*devicePixelRatio,0,7);x.fill();
+ x.fillStyle='white';x.font=`bold ${18*devicePixelRatio}px Arial`;x.fillText('BLUE '+score+' - 0 RED',W/2-65*devicePixelRatio,28*devicePixelRatio);
+ requestAnimationFrame(draw)
+}draw();
+c.addEventListener('pointerdown',e=>{px=e.clientX/innerWidth;py=e.clientY/innerHeight;bx=px+.025;by=py});
+</script></body></html>
